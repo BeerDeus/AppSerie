@@ -1,0 +1,26 @@
+# Hostinger (Apache/LiteSpeed)
+Options -Indexes
+
+# Ne pas exposer les fichiers du repo qui ne font pas partie du site
+RedirectMatch 404 ^/(\.git|\.github|scripts|tests|node_modules)(/|$)
+RedirectMatch 404 ^/(package\.json|package-lock\.json|firestore\.rules|README\.md|\.gitignore)$
+
+# Forcer HTTPS (requis pour la connexion Google)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Pas de build => pas de hash dans les noms : on revalide HTML/JS/CSS à chaque visite
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(png|svg)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+AddType application/manifest+json .webmanifest
