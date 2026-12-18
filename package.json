@@ -6,6 +6,7 @@
   "scripts": {
     "refresh": "node scripts/refresh.mjs",
     "refresh:dry": "DRY_RUN=1 node scripts/refresh.mjs",
+    "deploy:rules": "node scripts/deploy-rules.mjs",
     "test": "node --test tests/*.test.mjs",
     "serve": "npx --yes serve -l 5173 ."
   },

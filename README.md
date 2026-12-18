@@ -37,7 +37,8 @@ Projet : `appserie-64abb`
 1. **Authentication → Sign-in method → Google** : activer.
 2. **Authentication → Settings → Authorized domains** : ajouter le domaine Hostinger (ex: `lasuite.mondomaine.fr`).
 3. **Firestore Database → Créer** (mode production, région `eur3` ou `europe-west`).
-4. **Firestore → Règles** : coller le contenu de [`firestore.rules`](firestore.rules) → Publier.
+4. **Règles Firestore** : publiées **automatiquement** par la GitHub Action [`deploy-rules.yml`](.github/workflows/deploy-rules.yml) à chaque modif de [`firestore.rules`](firestore.rules) (nécessite le secret `FIREBASE_SERVICE_ACCOUNT`, voir plus bas). Lancement manuel : Actions → *Publier les règles Firestore* → Run workflow.
+   À défaut : Firestore → Règles → coller le contenu de `firestore.rules` → Publier.
 
 Config web : [`js/config.js`](js/config.js) (valeurs publiques par nature, la sécurité = règles Firestore).
 
